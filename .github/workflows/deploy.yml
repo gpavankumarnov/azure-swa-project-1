@@ -22,6 +22,6 @@ jobs:
       - name: Build and push FE image
         uses: docker/build-push-action@v5
         with:
-          context: ./FE
+          context: .
           push: true
           tags: ${{ secrets.DOCKERHUB_USERNAME }}/azure-swa-project-1-fe:latest
