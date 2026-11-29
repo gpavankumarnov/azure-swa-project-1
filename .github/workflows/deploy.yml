@@ -19,13 +19,6 @@ jobs:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
 
-      - name: Build and push BE image
-        uses: docker/build-push-action@v5
-        with:
-          context: ./BE
-          push: true
-          tags: ${{ secrets.DOCKERHUB_USERNAME }}/azure-swa-project-1-be:latest
-
       - name: Build and push FE image
         uses: docker/build-push-action@v5
         with:
