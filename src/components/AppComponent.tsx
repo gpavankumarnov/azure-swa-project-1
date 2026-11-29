@@ -36,10 +36,13 @@ export default function AppComponent() {
     try {
       const formData = new FormData()
       formData.append('audio', blob, 'recording.webm')
-      await fetch('/api/transcribe', { method: 'POST', body: formData })
+      const response = await fetch('/api/transcribe', { method: 'POST', body: formData })
+      if (!response.ok) {
+        throw new Error(`Transcription failed (${response.status} ${response.statusText}).`)
+      }
       setStatus('Sent!')
-    } catch {
-      setStatus('Error sending.')
+    } catch (error) {
+      setStatus(error instanceof Error ? error.message : 'Error sending.')
     }
   }
 
